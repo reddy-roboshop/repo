@@ -17,6 +17,8 @@ services:
     - "80:80"
     depends_on:
     - catalogue 
+    - user
+    - cart
   user:
     build: ./user
     image: joindevops/user:v1
