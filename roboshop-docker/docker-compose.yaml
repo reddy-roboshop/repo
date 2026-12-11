@@ -41,6 +41,16 @@ services:
     depends_on:
     - redis
     - catalogue
+  shipping:
+    build: ./shipping
+    image: joindevops/shipping:v1
+    container_name: shipping
+    environment:
+      DB_HOST: mysql
+      CART_ENDPOINT: "cart:8080"
+    depends_on:
+    - mysql
+    - cart
   redis:
     image: redis:7
     container_name: redis
